@@ -1,0 +1,90 @@
+The Definitive E-cell Web Platform (Flutter-Inspired UI)
+Project Goal:
+Execute a single, comprehensive build of a university's E-cell web platform. The final product must be a fully functional Next.js application with a complete admin panel. Crucially, the entire user interface and user experience must adhere to Google's Material 3 design principles, creating a clean, fluid, and app-like feel reminiscent of a native Flutter application.
+
+Guiding Principles (Non-Negotiable):
+
+Flutter-Inspired UI First: Every component, layout, and interaction must be governed by the UI/UX philosophy detailed below.
+
+Realistic Placeholder Data: All content (especially stats like member counts) must be modest and believable (e.g., "125+ Students"). These stats must be editable by the admin.
+
+Default Admin User: On setup, create one admin account: email: admin@ecell.com, password: password123.
+
+UI/UX Design Philosophy: Flutter-Inspired Material 3
+This is the most critical part of the prompt. The website should feel like a native application.
+
+Component Styling: All interactive elements must be built as custom components using Tailwind CSS to strictly mimic the Material 3 design system.
+
+Buttons: Must have subtle hover states and a ripple effect on click.
+
+Cards: Used extensively for events, blog posts, and startup profiles. They must have rounded corners, clear elevation/shadows, and structured content areas.
+
+Forms & Inputs: Must use the Material Design "filled" or "outlined" style with clear labels and validation states.
+
+Floating Action Button (FAB): Use a FAB for the primary action on a page where appropriate (e.g., a "+" button on the resources page for admins).
+
+Animations & Transitions: The UI must feel alive and responsive.
+
+Integrate the Framer Motion library.
+
+Implement smooth, animated page transitions as the user navigates between routes.
+
+Add subtle micro-interactions like hover effects and animated state changes on components.
+
+Iconography: Exclusively use the Material Symbols icon library for all icons to ensure perfect consistency.
+
+Layout & Navigation:
+
+The main navigation should be a clean top app bar that can become a side drawer (hamburger menu) on mobile.
+
+Maintain generous spacing and a consistent layout grid across all pages.
+
+The Admin Panel should use a clean, data-centric layout with responsive data tables and clear forms.
+
+Core Architecture & Technology
+Framework: Next.js (App Router) & Tailwind CSS.
+
+Backend: Supabase (PostgreSQL Database, Auth, Storage).
+
+Required Packages: Include framer-motion for animations.
+
+Authentication: Supabase Auth for email/password login.
+
+Admin Panel: A route-protected section (/admin) within the same Next.js app.
+
+Tier 1: Core Functionality (MVP)
+1. Homepage & About Us Page
+User-Facing Feature: A clean homepage and "About Us" page. Key statistics should be displayed in visually engaging Material Design cards.
+
+Admin Panel: "Page Content" section with a WYSIWYG editor and a "Site Statistics" section with simple input fields to manage the key numbers.
+
+2. Events Hub
+User-Facing Feature: Display events in a grid of Material Design cards. Implement category filter chips at the top ("Hackathon," "Workshop," etc.) that smoothly animate the filtering of the event list.
+
+Admin Panel ("Events Manager"): Full CRUD for events and their categories. The form for creating events must be a clean, multi-step process if long.
+
+3. News/Blog Module
+User-Facing Feature: A blog with articles presented in a card-based list. The article page itself should have clean, readable typography.
+
+Admin Panel ("Blog Manager"): Full CRUD for posts. Logged-in admins should see a Floating Action Button (FAB) on the main blog page to quickly create a new post.
+
+Tier 2: Community & Engagement
+1. Resource Hub
+User-Facing Feature: A /resources page displaying downloadable files and links in a categorized list. Each item should be a distinct component with an icon indicating its type (PDF, Link, etc.).
+
+Admin Panel ("Resource Manager"): Admins can upload/delete files and add/remove links. Use a modal (pop-up) form for adding new resources, triggered by a FAB.
+
+2. Newsletter Signup
+User-Facing Feature: A /newsletter page with a simple form containing Material Design text fields and checkboxes for selecting interests.
+
+Admin Panel ("Newsletter Manager"): A data table view of all subscribers, with an option to export the list as a CSV.
+
+3. Member & Startup Directories
+User-Facing Feature: Searchable directories for members and startups, using cards to display each entry. Implement a live search bar with smooth filtering.
+
+Admin Panel: Full management of users and startup profiles, including the queue for approving new mentors.
+
+Tier 3: Advanced Portals
+Competition & Incubation Portal: A clean, step-by-step application form using Material stepper components. The user dashboard for tracking status should use clear visual timelines.
+
+Startup Job Board: A list of jobs presented in cards, with filtering options. The admin panel must allow for approving/rejecting new posts.
